@@ -1,0 +1,57 @@
+{
+  "schema": "mobile-trust-audit/v1",
+  "summary": {
+    "HIGH": 5,
+    "MEDIUM": 1
+  },
+  "findings": [
+    {
+      "rule_id": "MT-001",
+      "title": "Debuggable release application",
+      "severity": "HIGH",
+      "evidence": "android:debuggable=\"true\"",
+      "remediation": "Set android:debuggable to false for release variants.",
+      "file": "AndroidManifest.xml"
+    },
+    {
+      "rule_id": "MT-003",
+      "title": "Cleartext network traffic is allowed",
+      "severity": "HIGH",
+      "evidence": "android:usesCleartextTraffic=\"true\"",
+      "remediation": "Require TLS and use a restrictive Network Security Config.",
+      "file": "AndroidManifest.xml"
+    },
+    {
+      "rule_id": "MT-004",
+      "title": "Unprotected exported activity",
+      "severity": "HIGH",
+      "evidence": "activity .AdminActivity is exported without a permission",
+      "remediation": "Set android:exported to false or enforce a signature-level permission.",
+      "file": "AndroidManifest.xml"
+    },
+    {
+      "rule_id": "MT-005",
+      "title": "Client-authoritative state stored in SharedPreferences",
+      "severity": "HIGH",
+      "evidence": "Security-sensitive balance, level, or entitlement keys are locally authoritative.",
+      "remediation": "Move authoritative state to a trusted service; protect cached state with integrity metadata.",
+      "file": "PlayerState.java"
+    },
+    {
+      "rule_id": "MT-006",
+      "title": "Replay-sensitive reward state is enforced only on the client",
+      "severity": "HIGH",
+      "evidence": "A local preference decides whether a reward may be claimed again.",
+      "remediation": "Enforce idempotency and replay protection at the authoritative boundary.",
+      "file": "PlayerState.java"
+    },
+    {
+      "rule_id": "MT-002",
+      "title": "Application data backup is enabled",
+      "severity": "MEDIUM",
+      "evidence": "android:allowBackup=\"true\"",
+      "remediation": "Disable backup or define explicit data-extraction rules.",
+      "file": "AndroidManifest.xml"
+    }
+  ]
+}

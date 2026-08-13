@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile Trust Audit Report</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+    body { max-width: 960px; margin: 0 auto; padding: 40px 24px; background:#0b1020; color:#e8eefc; }
+    header { border-bottom:1px solid #29334f; margin-bottom:24px; }
+    .summary { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0; }
+    .pill { background:#17213b; border:1px solid #344263; border-radius:999px; padding:8px 14px; }
+    .finding { background:#121a2e; border:1px solid #2b3859; border-left:5px solid #ef4444; border-radius:12px; padding:20px; margin:16px 0; }
+    .finding.medium { border-left-color:#f59e0b; }
+    .heading { display:flex; justify-content:space-between; color:#9fb0d8; }
+    code { color:#9ee7ff; }
+    .clean { color:#86efac; font-size:1.1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mobile Trust Audit Report</h1>
+    <p>Deterministic checks for Android client trust-boundary weaknesses.</p>
+    <div class="summary">
+      <span class="pill">Total: 6</span>
+      <span class="pill">High: 5</span>
+      <span class="pill">Medium: 1</span>
+    </div>
+  </header>
+  <main>
+            <article class="finding high">
+              <div class="heading"><span>MT-001</span>
+              <strong>HIGH</strong></div>
+              <h2>Debuggable release application</h2>
+              <p><b>File:</b> <code>AndroidManifest.xml</code></p>
+              <p><b>Evidence:</b> android:debuggable=&quot;true&quot;</p>
+              <p><b>Remediation:</b> Set android:debuggable to false for release variants.</p>
+            </article>
+
+            <article class="finding high">
+              <div class="heading"><span>MT-003</span>
+              <strong>HIGH</strong></div>
+              <h2>Cleartext network traffic is allowed</h2>
+              <p><b>File:</b> <code>AndroidManifest.xml</code></p>
+              <p><b>Evidence:</b> android:usesCleartextTraffic=&quot;true&quot;</p>
+              <p><b>Remediation:</b> Require TLS and use a restrictive Network Security Config.</p>
+            </article>
+
+            <article class="finding high">
+              <div class="heading"><span>MT-004</span>
+              <strong>HIGH</strong></div>
+              <h2>Unprotected exported activity</h2>
+              <p><b>File:</b> <code>AndroidManifest.xml</code></p>
+              <p><b>Evidence:</b> activity .AdminActivity is exported without a permission</p>
+              <p><b>Remediation:</b> Set android:exported to false or enforce a signature-level permission.</p>
+            </article>
+
+            <article class="finding high">
+              <div class="heading"><span>MT-005</span>
+              <strong>HIGH</strong></div>
+              <h2>Client-authoritative state stored in SharedPreferences</h2>
+              <p><b>File:</b> <code>PlayerState.java</code></p>
+              <p><b>Evidence:</b> Security-sensitive balance, level, or entitlement keys are locally authoritative.</p>
+              <p><b>Remediation:</b> Move authoritative state to a trusted service; protect cached state with integrity metadata.</p>
+            </article>
+
+            <article class="finding high">
+              <div class="heading"><span>MT-006</span>
+              <strong>HIGH</strong></div>
+              <h2>Replay-sensitive reward state is enforced only on the client</h2>
+              <p><b>File:</b> <code>PlayerState.java</code></p>
+              <p><b>Evidence:</b> A local preference decides whether a reward may be claimed again.</p>
+              <p><b>Remediation:</b> Enforce idempotency and replay protection at the authoritative boundary.</p>
+            </article>
+
+            <article class="finding medium">
+              <div class="heading"><span>MT-002</span>
+              <strong>MEDIUM</strong></div>
+              <h2>Application data backup is enabled</h2>
+              <p><b>File:</b> <code>AndroidManifest.xml</code></p>
+              <p><b>Evidence:</b> android:allowBackup=&quot;true&quot;</p>
+              <p><b>Remediation:</b> Disable backup or define explicit data-extraction rules.</p>
+            </article></main>
+</body>
+</html>
