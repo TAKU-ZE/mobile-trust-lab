@@ -4,6 +4,12 @@
 
 Mobile Trust Lab is a reproducible Android security research project that compares client-authoritative state with a constrained, tamper-evident local cache. It includes two variants of the same application, a deterministic static auditor, scoped Frida observation scripts, tests, and evidence-to-remediation reports.
 
+## Maintainer and contact
+
+This repository is owned and maintained by [TAKU-ZE](https://github.com/TAKU-ZE).
+
+Project inquiries and verification correspondence: [zemengai@gmail.com](mailto:zemengai@gmail.com)
+
 ## For reviewers
 
 Start with these four documents:
