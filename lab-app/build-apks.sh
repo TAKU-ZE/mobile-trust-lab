@@ -2,15 +2,25 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SDK_ROOT="${ANDROID_SDK_ROOT:-/opt/androidsdk}"
-ANDROID_JAR="${SDK_ROOT}/android-10/android.jar"
-TOOLS_DIR="${SDK_ROOT}/android-14"
-AAPT2="${TOOLS_DIR}/aapt2"
-D8="${TOOLS_DIR}/d8"
-APKSIGNER="${TOOLS_DIR}/apksigner"
-ZIPALIGN="${TOOLS_DIR}/zipalign"
+SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
 BUILD_DIR="${SCRIPT_DIR}/build"
 KEYSTORE="${BUILD_DIR}/debug.keystore"
+
+if [[ -z "$SDK_ROOT" || ! -d "$SDK_ROOT" ]]; then
+  echo "set ANDROID_SDK_ROOT or ANDROID_HOME to an installed Android SDK" >&2
+  exit 1
+fi
+
+find_sdk_file() {
+  local name="$1"
+  find "$SDK_ROOT" -maxdepth 4 -type f -name "$name" -print | sort -V | tail -n 1
+}
+
+ANDROID_JAR="${ANDROID_JAR:-$(find_sdk_file android.jar)}"
+AAPT2="${AAPT2:-$(find_sdk_file aapt2)}"
+D8="${D8:-$(find_sdk_file d8)}"
+APKSIGNER="${APKSIGNER:-$(find_sdk_file apksigner)}"
+ZIPALIGN="${ZIPALIGN:-$(find_sdk_file zipalign)}"
 
 for required in "$ANDROID_JAR" "$AAPT2" "$D8" "$APKSIGNER"; do
   if [[ ! -f "$required" ]]; then

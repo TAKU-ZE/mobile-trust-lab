@@ -23,3 +23,5 @@ Run the same scanner and interaction sequence against both variants. A remediati
 ## Evidence standard
 
 Every claim in the sample report is reproducible from checked-in source and an exact command. The project deliberately avoids unverifiable claims about third-party systems or production deployments.
+
+The [evidence matrix](evidence-matrix.md) links each rule to its source and limitation. The [validation status](validation-status.md) distinguishes executed evidence from implemented but unexecuted work.
