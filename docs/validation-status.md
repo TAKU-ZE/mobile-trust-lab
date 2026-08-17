@@ -12,6 +12,7 @@ This page separates executed evidence from implemented but unexecuted work.
 | Sample report reproducibility | Four of four reports match generated output | `python scripts/verify.py` |
 | Vulnerable APK compilation and signing | Completed in an isolated Linux build environment | [`lab-app/build-apks.sh`](../lab-app/build-apks.sh) |
 | Hardened APK compilation and signing | Completed in an isolated Linux build environment | [`lab-app/build-apks.sh`](../lab-app/build-apks.sh) |
+| Server-authoritative reward invariants | Automated tests cover catalog authority, replay, idempotency conflict, validation, and account isolation | [`tests/test_reference_service.py`](../tests/test_reference_service.py) |
 
 ## Implemented but not yet captured as public runtime evidence
 
@@ -20,7 +21,7 @@ This page separates executed evidence from implemented but unexecuted work.
 | APK installation and UI workflow | Not published | Installation log and screenshots from an owned test device |
 | Frida state-transition observation | Script implemented, run record not published | Sanitized console transcript from the lab package |
 | SharedPreferences write observation | Script implemented, run record not published | Sanitized console transcript from the vulnerable package |
-| Server-authoritative reward flow | Out of current implementation scope | A separate trusted service and idempotency test |
+| Networked Android-to-service integration | Reference service implemented; Android lab intentionally remains offline | Authenticated test integration and sanitized request/response transcript |
 
 ## Coverage boundary
 

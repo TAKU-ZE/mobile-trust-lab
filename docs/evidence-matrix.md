@@ -8,8 +8,8 @@ This matrix connects each security claim to reviewable source, an automated chec
 | MT-002 | Sensitive application data should not be implicitly backup-enabled | [`android:allowBackup="true"`](../lab-app/vulnerable/AndroidManifest.xml) | [`android:allowBackup="false"`](../lab-app/hardened/AndroidManifest.xml) | Manifest parser and scanner tests | Does not evaluate custom extraction rules |
 | MT-003 | The application should not allow cleartext traffic | [`android:usesCleartextTraffic="true"`](../lab-app/vulnerable/AndroidManifest.xml) | [`android:usesCleartextTraffic="false"`](../lab-app/hardened/AndroidManifest.xml) | Manifest parser and scanner tests | Does not perform live TLS validation |
 | MT-004 | Administrative components should not be exported without protection | Exported `AdminActivity` without permission | `AdminActivity` is not exported | Component enumeration and scanner tests | Covers manifest exposure, not every runtime authorization path |
-| MT-005 | Balance, level, and entitlement must not be authoritative plain local values | Sensitive keys in vulnerable [`LabStateStore`](../lab-app/vulnerable/java/com/takuze/mobiletrustlab/LabStateStore.java) | HMAC-protected record in hardened [`LabStateStore`](../lab-app/hardened/java/com/takuze/mobiletrustlab/LabStateStore.java) | Source rule and real-variant regression test | A local HMAC is defense in depth, not server authority |
-| MT-006 | One-time rewards must not rely on an editable local replay flag | Local `reward_claimed` boolean | Integrity-protected local transition | Source rule and real-variant regression test | Production replay prevention requires server-side idempotency |
+| MT-005 | Balance, level, and entitlement must not be authoritative plain local values | Sensitive keys in vulnerable [`LabStateStore`](../lab-app/vulnerable/java/com/takuze/mobiletrustlab/LabStateStore.java) | HMAC-protected local cache plus server-owned [`RewardService`](../reference_service/service.py) catalog and balance | Source rule, real-variant regression, and service tests | The in-memory reference omits authentication and durable database transactions |
+| MT-006 | One-time rewards must not rely on an editable local replay flag | Local `reward_claimed` boolean | Integrity-protected local transition plus per-account server claim ledger | Source rule, real-variant regression, and idempotency tests | Deployment requires database uniqueness and atomic transactions across processes |
 
 ## Reproduction links
 
@@ -19,6 +19,7 @@ This matrix connects each security claim to reviewable source, an automated chec
 - [Hardened JSON report](../sample-reports/hardened.json)
 - [Methodology](methodology.md)
 - [Validation status](validation-status.md)
+- [Server-authoritative reference tests](../tests/test_reference_service.py)
 
 ## Evidence interpretation
 

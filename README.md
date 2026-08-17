@@ -32,11 +32,11 @@ python scripts/verify.py
 Expected summary:
 
 ```text
-Scanner tests: PASS (5/5)
+Scanner tests: PASS (14/14)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (38/38)
+Documentation links: VALID (58/58)
 Result: PASS
 ```
 
@@ -67,6 +67,7 @@ The hardened variant is a defense-in-depth demonstration. Production balances, e
 - Unit and integration-style tests for vulnerable and hardened targets.
 - Runtime observation scripts restricted to the two lab package names.
 - An offline APK build script that discovers tools from `ANDROID_SDK_ROOT` or `ANDROID_HOME`.
+- A zero-dependency server-authoritative reward and idempotency reference.
 
 ## Evidence summary
 
@@ -91,6 +92,7 @@ frida/               Package-scoped runtime observation scripts
 scripts/             Cross-platform reviewer verification
 docs/                Methodology, evidence, limitations, and reviewer guidance
 sample-reports/      Reproducible JSON, Markdown, and HTML results
+reference_service/   Server-authoritative reward and idempotency reference
 tests/               Scanner and real-variant tests
 ```
 
@@ -127,6 +129,7 @@ The repository is limited to purpose-built lab packages and owned or explicitly 
 - [Architecture](docs/architecture.md)
 - [Testing guide](docs/testing-guide.md)
 - [Roadmap](ROADMAP.md)
+- [Server-authoritative reward reference](reference_service/README.md)
 
 ## License
 

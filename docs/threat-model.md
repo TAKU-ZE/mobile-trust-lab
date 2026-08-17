@@ -21,9 +21,9 @@ The relevant adversary controls their own Android device and application process
 1. UI to application business logic.
 2. Business logic to local persistence.
 3. Android application sandbox to exported components.
-4. Mobile client to a future trusted service.
+4. Mobile client to a trusted service.
 
-The vulnerable variant incorrectly treats boundary 2 as authoritative. The hardened variant makes local tampering evident with an Android Keystore-backed HMAC, restricts boundary 3, and documents that production authority must move across boundary 4.
+The vulnerable variant incorrectly treats boundary 2 as authoritative. The hardened variant makes local tampering evident with an Android Keystore-backed HMAC and restricts boundary 3. The reference reward service demonstrates boundary 4 by keeping reward values, balances, and replay decisions outside the client.
 
 ## Security properties
 
@@ -35,3 +35,5 @@ The vulnerable variant incorrectly treats boundary 2 as authoritative. The harde
 ## Residual risk
 
 Local HMAC protection raises the cost of offline editing but does not establish server authority. A process owner can still instrument code paths and influence presentation. Production balances, entitlements, and replay decisions therefore belong on a trusted service with authenticated, idempotent transactions.
+
+The included service is an executable invariant model. It does not claim production authentication, persistence, transport security, or multi-process transaction safety.

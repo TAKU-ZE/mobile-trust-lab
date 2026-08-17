@@ -11,13 +11,13 @@ test, and public reproduction path are present in the repository.
 - Deterministic multi-format reports and cross-platform verification.
 - Package-scoped runtime observation scripts.
 - Explicit threat model, evidence matrix, limitations, and validation status.
+- Minimal server-authoritative reward reference with idempotency and account-isolation tests.
 
-## Current milestone: authority boundary
+## Current milestone: build evidence
 
-- Add a minimal server-authoritative reward reference.
-- Demonstrate idempotent reward claims and account isolation with automated tests.
-- Connect the server reference to the existing MT-005 and MT-006 evidence.
 - Publish Android build artifacts and checksums from CI.
+- Expand independent positive and negative regression fixtures for scanner rules.
+- Record build environment metadata beside CI artifacts.
 
 ## Next milestone: compiled and runtime evidence
 

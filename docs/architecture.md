@@ -14,6 +14,8 @@ lab-app/hardened ───┘                              │
 fixtures ───────────── deterministic regression ───┤
                                                    └─> scripts/verify.py
 
+mobile request ──> reference_service ──> authoritative balance and claim ledger
+
 owned Android device ──> package-scoped Frida scripts ──> runtime transcript
 ```
 
@@ -50,6 +52,17 @@ remediation. It performs no network access and has no runtime dependencies.
 
 A change that alters a security rule must therefore update executable tests and
 its checked-in report evidence together.
+
+## Server-authoritative reference
+
+[`reference_service/`](../reference_service/README.md) implements the boundary
+that the Android client intentionally does not provide. Reward amounts are read
+from a server catalog, and balance mutation plus claim recording occur under one
+transaction lock. Both reward identity and idempotency key are unique per account.
+
+The implementation is in-memory so reviewers can inspect the invariant without
+installing a framework or database. Its README explicitly lists authentication,
+durability, database constraints, and abuse controls required before deployment.
 
 ## Runtime observation
 
