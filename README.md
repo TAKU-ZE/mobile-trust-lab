@@ -12,12 +12,14 @@ Project inquiries and verification correspondence: [zemengai@gmail.com](mailto:z
 
 ## For reviewers
 
-Start with these four documents:
+Start with these documents:
 
 1. [Reviewer quickstart](docs/reviewer-quickstart.md) — reproduce the core result in about five minutes.
 2. [Evidence matrix](docs/evidence-matrix.md) — map each claim to source, checks, evidence, and limitations.
 3. [Validation status](docs/validation-status.md) — see exactly what has and has not been executed.
 4. [AI-assisted research workflow](docs/ai-assisted-research-workflow.md) — understand how Claude supports the work and where human review remains authoritative.
+5. [Architecture](docs/architecture.md) — follow trust boundaries and evidence flow across the repository.
+6. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
 
 The shortest verification path is:
 
@@ -92,6 +94,16 @@ sample-reports/      Reproducible JSON, Markdown, and HTML results
 tests/               Scanner and real-variant tests
 ```
 
+## Project maturity
+
+The repository treats reviewability as part of the implementation:
+
+- [`CHANGELOG.md`](CHANGELOG.md) records user-visible project changes.
+- [`ROADMAP.md`](ROADMAP.md) distinguishes completed work from planned evidence.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) defines evidence and test expectations for changes.
+- [`docs/architecture.md`](docs/architecture.md) documents components, data flow, and trust boundaries.
+- [`docs/testing-guide.md`](docs/testing-guide.md) separates fast reviewer checks from Android build and runtime checks.
+
 ## Optional APK build
 
 The core reviewer verification does not require the Android SDK. To build both APKs, install a JDK and Android SDK, set either `ANDROID_SDK_ROOT` or `ANDROID_HOME`, then run:
@@ -112,6 +124,9 @@ The repository is limited to purpose-built lab packages and owned or explicitly 
 - [Threat model](docs/threat-model.md)
 - [Remediation mapping](docs/remediation.md)
 - [Frida observation guide](frida/README.md)
+- [Architecture](docs/architecture.md)
+- [Testing guide](docs/testing-guide.md)
+- [Roadmap](ROADMAP.md)
 
 ## License
 

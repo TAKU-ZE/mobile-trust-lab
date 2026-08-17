@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to Mobile Trust Lab are documented here. The project follows
+[Semantic Versioning](https://semver.org/) for tagged releases.
+
+## Unreleased
+
+### Added
+
+- Reviewer-oriented architecture and testing guides.
+- Contribution requirements for security claims and reproducible evidence.
+- A public roadmap and repository code ownership declaration.
+
+## 0.1.0 - 2026-08-13
+
+### Added
+
+- Vulnerable and hardened Android application variants.
+- Six-rule, zero-dependency Android source auditor.
+- Deterministic JSON, Markdown, and HTML reports.
+- Package-scoped Frida observation scripts.
+- Reviewer quickstart, threat model, evidence matrix, remediation mapping, and validation status.
+- Cross-platform verification command and GitHub Actions workflow.
+
+### Security scope
+
+- Demonstrates client-authoritative state, reward replay, exported component,
+  debugging, backup, and cleartext configuration risks.
+- Documents the hardened client as defense in depth rather than a replacement
+  for server authority.
