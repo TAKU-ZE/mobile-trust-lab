@@ -20,11 +20,11 @@ python scripts/verify.py
 Expected summary:
 
 ```text
-Scanner tests: PASS (5/5)
+Scanner tests: PASS (36/36)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (38/38)
+Documentation links: VALID (71/71)
 Result: PASS
 ```
 
