@@ -6,7 +6,7 @@ test, and public reproduction path are present in the repository.
 ## Completed
 
 - Reproducible vulnerable-versus-hardened Android source fixtures.
-- Six transparent scanner rules with line-level evidence and remediation.
+- Six transparent scanner rules with file-level evidence and remediation.
 - Buildable Android lab variants sharing the same user workflow.
 - Deterministic multi-format reports and cross-platform verification.
 - Package-scoped runtime observation scripts.
@@ -14,10 +14,10 @@ test, and public reproduction path are present in the repository.
 - Minimal server-authoritative reward reference with idempotency and account-isolation tests.
 - Independent positive and negative regression boundaries for all six scanner rules.
 - Deterministic APK checksum and JSON artifact manifest generator with tests.
+- Public CI verification matrix and downloadable signed APK evidence.
 
 ## Current milestone: build evidence
 
-- Publish Android build artifacts and checksums from CI.
 - Record build environment metadata beside CI artifacts.
 
 ## Next milestone: compiled and runtime evidence

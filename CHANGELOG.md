@@ -17,6 +17,7 @@ All notable changes to Mobile Trust Lab are documented here. The project follows
 - Deterministic APK packaging with SHA-256 and machine-readable JSON manifests.
 - Python version verification matrix and signed Android APK artifact publishing in GitHub Actions.
 - Monthly dependency updates for pinned GitHub Actions.
+- First public CI evidence run with all verification and Android artifact jobs passing.
 
 ## 0.1.0 - 2026-08-13
 

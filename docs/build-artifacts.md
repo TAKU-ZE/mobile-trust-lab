@@ -71,6 +71,19 @@ Artifact names include the commit SHA and are retained for 30 days. A reviewer
 should compare the workflow commit, downloaded artifact name, and adjacent
 `SHA256SUMS` before using an APK as evidence.
 
+### First public evidence run
+
+[Workflow run #4](https://github.com/TAKU-ZE/mobile-trust-lab/actions/runs/32065517231)
+completed successfully for commit `5d0801641cd9d0438494849d1bddfbf6782fe2b2`.
+It passed Python 3.10, 3.12, and 3.13 verification plus the Android build job.
+
+Published artifact:
+
+- name: `mobile-trust-lab-apks-5d0801641cd9d0438494849d1bddfbf6782fe2b2`;
+- archive size: 16,732 bytes;
+- archive digest: `sha256:5e7a2a4df965daf37787acb90107c85c19aa7c347872ad2ea738c213e6334854`;
+- retention expiry: 2026-09-16.
+
 ## Implementation and tests
 
 - [`scripts/package_artifacts.py`](../scripts/package_artifacts.py)

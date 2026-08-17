@@ -38,9 +38,13 @@ Scanner tests: PASS (36/36)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (72/72)
+Documentation links: VALID (71/71)
 Result: PASS
 ```
+
+The first public `verify-and-build` evidence run passed all three Python jobs and
+the Android artifact job: [workflow run #4](https://github.com/TAKU-ZE/mobile-trust-lab/actions/runs/32065517231).
+The run publishes both signed lab APKs with adjacent checksum manifests.
 
 No third-party Python packages, Android device, or API key are required for this verification path.
 
