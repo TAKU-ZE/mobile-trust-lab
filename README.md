@@ -8,7 +8,7 @@ Mobile Trust Lab is a reproducible Android security research project that compar
 
 This repository is owned and maintained by [TAKU-ZE](https://github.com/TAKU-ZE).
 
-Project inquiries and verification correspondence: [zemengai@gmail.com](mailto:zemengai@gmail.com)
+Project inquiries and verification correspondence: [takumoze@gmail.com](mailto:takumoze@gmail.com)
 
 ## For reviewers
 
