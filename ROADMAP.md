@@ -12,11 +12,11 @@ test, and public reproduction path are present in the repository.
 - Package-scoped runtime observation scripts.
 - Explicit threat model, evidence matrix, limitations, and validation status.
 - Minimal server-authoritative reward reference with idempotency and account-isolation tests.
+- Independent positive and negative regression boundaries for all six scanner rules.
 
 ## Current milestone: build evidence
 
 - Publish Android build artifacts and checksums from CI.
-- Expand independent positive and negative regression fixtures for scanner rules.
 - Record build environment metadata beside CI artifacts.
 
 ## Next milestone: compiled and runtime evidence

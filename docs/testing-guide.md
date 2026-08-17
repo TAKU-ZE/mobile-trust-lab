@@ -41,6 +41,8 @@ python -m mobile_trust_audit fixtures/vulnerable --format markdown
 
 Expected invariant: the vulnerable target has exactly MT-001 through MT-006;
 the hardened target has no finding under the current rules.
+The independent positive and negative boundaries for those rules are mapped in
+[`rule-coverage.md`](rule-coverage.md).
 
 ## Layer 3: Android build
 

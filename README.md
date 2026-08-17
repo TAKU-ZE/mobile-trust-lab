@@ -20,6 +20,7 @@ Start with these documents:
 4. [AI-assisted research workflow](docs/ai-assisted-research-workflow.md) — understand how Claude supports the work and where human review remains authoritative.
 5. [Architecture](docs/architecture.md) — follow trust boundaries and evidence flow across the repository.
 6. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
+7. [Rule coverage](docs/rule-coverage.md) — inspect positive controls and false-positive boundaries.
 
 The shortest verification path is:
 
@@ -32,11 +33,11 @@ python scripts/verify.py
 Expected summary:
 
 ```text
-Scanner tests: PASS (14/14)
+Scanner tests: PASS (32/32)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (58/58)
+Documentation links: VALID (63/63)
 Result: PASS
 ```
 
@@ -65,6 +66,7 @@ The hardened variant is a defense-in-depth demonstration. Production balances, e
 - Six transparent static rules covering manifest configuration and client trust patterns.
 - JSON, Markdown, and HTML reports with evidence and remediation.
 - Unit and integration-style tests for vulnerable and hardened targets.
+- Independent positive and negative regression boundaries for every scanner rule.
 - Runtime observation scripts restricted to the two lab package names.
 - An offline APK build script that discovers tools from `ANDROID_SDK_ROOT` or `ANDROID_HOME`.
 - A zero-dependency server-authoritative reward and idempotency reference.
@@ -128,6 +130,7 @@ The repository is limited to purpose-built lab packages and owned or explicitly 
 - [Frida observation guide](frida/README.md)
 - [Architecture](docs/architecture.md)
 - [Testing guide](docs/testing-guide.md)
+- [Rule coverage](docs/rule-coverage.md)
 - [Roadmap](ROADMAP.md)
 - [Server-authoritative reward reference](reference_service/README.md)
 
