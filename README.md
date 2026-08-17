@@ -38,7 +38,7 @@ Scanner tests: PASS (36/36)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (70/70)
+Documentation links: VALID (72/72)
 Result: PASS
 ```
 
@@ -72,6 +72,7 @@ The hardened variant is a defense-in-depth demonstration. Production balances, e
 - An offline APK build script that discovers tools from `ANDROID_SDK_ROOT` or `ANDROID_HOME`.
 - A zero-dependency server-authoritative reward and idempotency reference.
 - Deterministic APK packaging with SHA-256 and JSON evidence manifests.
+- GitHub Actions verification across Python versions plus signed APK artifact publishing.
 
 ## Evidence summary
 

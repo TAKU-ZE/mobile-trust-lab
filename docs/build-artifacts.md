@@ -60,6 +60,17 @@ A public release should therefore treat CI-produced APKs and their adjacent
 checksums as one evidence set. It should not claim bit-for-bit reproducible APKs
 until the signing input and build environment are fully pinned.
 
+## GitHub Actions
+
+The [`verify-and-build` workflow](../.github/workflows/test.yml) runs repository
+verification on Python 3.10, 3.12, and 3.13. Its independent Android job installs
+Android platform 35 and build-tools 35.0.0, builds and verifies both APKs, runs the
+same packaging command shown above, and uploads the complete `dist/` directory.
+
+Artifact names include the commit SHA and are retained for 30 days. A reviewer
+should compare the workflow commit, downloaded artifact name, and adjacent
+`SHA256SUMS` before using an APK as evidence.
+
 ## Implementation and tests
 
 - [`scripts/package_artifacts.py`](../scripts/package_artifacts.py)

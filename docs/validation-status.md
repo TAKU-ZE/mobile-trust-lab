@@ -22,6 +22,7 @@ This page separates executed evidence from implemented but unexecuted work.
 | Frida state-transition observation | Script implemented, run record not published | Sanitized console transcript from the lab package |
 | SharedPreferences write observation | Script implemented, run record not published | Sanitized console transcript from the vulnerable package |
 | Networked Android-to-service integration | Reference service implemented; Android lab intentionally remains offline | Authenticated test integration and sanitized request/response transcript |
+| Public CI APK artifact | [`verify-and-build` workflow](../.github/workflows/test.yml) configured | First successful public run and downloadable artifact |
 
 ## Coverage boundary
 

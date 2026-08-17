@@ -1,19 +1,63 @@
-name: test
+name: verify-and-build
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  scanner:
+  repository-verification:
+    name: Verification (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Run reviewer verification
         run: python scripts/verify.py
+
+  android-artifacts:
+    name: Build signed lab APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: android-actions/setup-android@v3
+
+      - name: Install pinned Android platform and build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build and verify vulnerable and hardened APKs
+        run: ./lab-app/build-apks.sh
+
+      - name: Create checksum and JSON manifests
+        run: python scripts/package_artifacts.py --output dist
+
+      - name: Show artifact evidence
+        run: |
+          cat dist/SHA256SUMS
+          cat dist/build-manifest.json
+
+      - name: Upload reviewer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-trust-lab-apks-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
