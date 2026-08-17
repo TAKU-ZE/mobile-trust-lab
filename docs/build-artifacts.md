@@ -1,0 +1,68 @@
+# Build artifacts
+
+Mobile Trust Lab produces two APKs from the same workflow and packages their
+verification metadata without embedding machine-specific paths or timestamps.
+
+## Build locally
+
+Install a JDK and Android SDK, set `ANDROID_SDK_ROOT` or `ANDROID_HOME`, and run:
+
+```bash
+./lab-app/build-apks.sh
+python scripts/package_artifacts.py
+```
+
+The first command compiles, packages, signs, and verifies:
+
+- `mobile-trust-lab-vulnerable.apk`;
+- `mobile-trust-lab-hardened.apk`.
+
+The second command copies both files to `dist/` and creates:
+
+- `SHA256SUMS` for standard checksum tooling;
+- `build-manifest.json` with schema, file name, SHA-256, and byte length.
+
+Choose different directories when needed:
+
+```bash
+python scripts/package_artifacts.py \
+  --input lab-app/build/outputs \
+  --output reviewer-artifacts
+```
+
+## Verify downloaded artifacts
+
+On Linux or macOS:
+
+```bash
+cd reviewer-artifacts
+sha256sum -c SHA256SUMS
+```
+
+On PowerShell:
+
+```powershell
+$manifest = Get-Content build-manifest.json | ConvertFrom-Json
+$manifest.files | ForEach-Object {
+    $actual = (Get-FileHash $_.name -Algorithm SHA256).Hash.ToLower()
+    [pscustomobject]@{ File = $_.name; Match = ($actual -eq $_.sha256) }
+}
+```
+
+## Determinism boundary
+
+The generated manifests are deterministic for identical APK bytes: file entries
+are sorted and no timestamp, workspace path, runner name, or random identifier is
+included. The APK bytes themselves may differ between clean builds because the
+debug keystore and signing metadata are generated locally.
+
+A public release should therefore treat CI-produced APKs and their adjacent
+checksums as one evidence set. It should not claim bit-for-bit reproducible APKs
+until the signing input and build environment are fully pinned.
+
+## Implementation and tests
+
+- [`scripts/package_artifacts.py`](../scripts/package_artifacts.py)
+- [`tests/test_artifact_manifest.py`](../tests/test_artifact_manifest.py)
+- [`lab-app/build-apks.sh`](../lab-app/build-apks.sh)
+- [`validation-status.md`](validation-status.md)

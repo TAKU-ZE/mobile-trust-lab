@@ -51,11 +51,15 @@ Requirements: JDK, Android SDK platform, and Android build tools. Set
 
 ```bash
 ./lab-app/build-apks.sh
+python scripts/package_artifacts.py
 ```
 
 The script compiles Java, creates DEX files, packages both manifests, signs both
 debug APKs, and verifies their signatures. Outputs are written to
 `lab-app/build/outputs/` and are intentionally ignored by Git.
+
+The packaging command copies APKs to `dist/` and writes deterministic SHA-256
+and JSON manifests. See [`build-artifacts.md`](build-artifacts.md) for verification.
 
 Record checksums for local comparison:
 

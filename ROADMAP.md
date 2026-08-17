@@ -13,6 +13,7 @@ test, and public reproduction path are present in the repository.
 - Explicit threat model, evidence matrix, limitations, and validation status.
 - Minimal server-authoritative reward reference with idempotency and account-isolation tests.
 - Independent positive and negative regression boundaries for all six scanner rules.
+- Deterministic APK checksum and JSON artifact manifest generator with tests.
 
 ## Current milestone: build evidence
 

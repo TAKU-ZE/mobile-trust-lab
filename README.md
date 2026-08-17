@@ -21,6 +21,7 @@ Start with these documents:
 5. [Architecture](docs/architecture.md) — follow trust boundaries and evidence flow across the repository.
 6. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
 7. [Rule coverage](docs/rule-coverage.md) — inspect positive controls and false-positive boundaries.
+8. [Build artifacts](docs/build-artifacts.md) — build APKs and verify deterministic checksum manifests.
 
 The shortest verification path is:
 
@@ -33,11 +34,11 @@ python scripts/verify.py
 Expected summary:
 
 ```text
-Scanner tests: PASS (32/32)
+Scanner tests: PASS (36/36)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (63/63)
+Documentation links: VALID (70/70)
 Result: PASS
 ```
 
@@ -70,6 +71,7 @@ The hardened variant is a defense-in-depth demonstration. Production balances, e
 - Runtime observation scripts restricted to the two lab package names.
 - An offline APK build script that discovers tools from `ANDROID_SDK_ROOT` or `ANDROID_HOME`.
 - A zero-dependency server-authoritative reward and idempotency reference.
+- Deterministic APK packaging with SHA-256 and JSON evidence manifests.
 
 ## Evidence summary
 
@@ -131,6 +133,7 @@ The repository is limited to purpose-built lab packages and owned or explicitly 
 - [Architecture](docs/architecture.md)
 - [Testing guide](docs/testing-guide.md)
 - [Rule coverage](docs/rule-coverage.md)
+- [Build artifacts](docs/build-artifacts.md)
 - [Roadmap](ROADMAP.md)
 - [Server-authoritative reward reference](reference_service/README.md)
 

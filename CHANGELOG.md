@@ -14,6 +14,7 @@ All notable changes to Mobile Trust Lab are documented here. The project follows
 - Automated idempotency, replay, catalog authority, validation, and account-isolation tests.
 - Independent positive and negative boundary tests for all six scanner rules.
 - Public rule coverage matrix with explicit parser and discovery limitations.
+- Deterministic APK packaging with SHA-256 and machine-readable JSON manifests.
 
 ## 0.1.0 - 2026-08-13
 
