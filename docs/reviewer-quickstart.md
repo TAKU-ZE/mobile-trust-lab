@@ -24,7 +24,7 @@ Scanner tests: PASS (36/36)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (71/71)
+Documentation links: VALID (80/80)
 Result: PASS
 ```
 

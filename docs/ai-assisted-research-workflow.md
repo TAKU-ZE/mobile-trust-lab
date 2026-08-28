@@ -17,6 +17,8 @@ Claude is used to:
 
 These tasks are concrete dual-use security activities because runtime instrumentation and vulnerable-state analysis can resemble offensive workflows even when performed on an owned lab target.
 
+The [defensive use case for cyber verification](cvp-defensive-use-case.md) maps each dual-use activity to its authorized target, defensive output, and human approval gate. Model access is requested to reduce false refusals during legitimate analysis, not to remove operator accountability or expand the authorized scope.
+
 ## Human-controlled workflow
 
 1. The operator defines the asset, security invariant, target package, and allowed actions.
@@ -45,3 +47,7 @@ Each research iteration should produce one or more of the following:
 - a remediation note with residual-risk analysis.
 
 Claude output is treated as a proposal until it is reviewed and validated by the operator.
+
+## Decision authority
+
+Claude does not authorize a target, execute against an unreviewed package, decide that a candidate is a confirmed vulnerability, or approve disclosure. The human operator performs each of those decisions and records unsupported or unexecuted work as a limitation.

@@ -4,6 +4,14 @@
 
 Mobile Trust Lab is a reproducible Android security research project that compares client-authoritative state with a constrained, tamper-evident local cache. It includes two variants of the same application, a deterministic static auditor, scoped Frida observation scripts, tests, and evidence-to-remediation reports.
 
+## Defensive research and cyber verification context
+
+This repository documents a legitimate defensive-security workflow for owned laboratory targets. The research requires source review, vulnerable-state reasoning, package-scoped runtime instrumentation, exploitability validation, and regression-test design. Those activities can resemble offensive workflows in isolation, but every activity in this project is bounded to the checked-in lab packages and produces a defensive deliverable: a finding, test, evidence record, remediation, or residual-risk statement.
+
+The project does not contain production targets, harvested credentials, persistence tooling, mass scanning, or instructions for unauthorized access. Human review remains authoritative over scope, execution, conclusions, and disclosure.
+
+Review the complete [defensive use case for cyber verification](docs/cvp-defensive-use-case.md) for the authorization model, task-to-outcome mapping, human approval gates, and explicit non-goals.
+
 ## Maintainer and contact
 
 This repository is owned and maintained by [TAKU-ZE](https://github.com/TAKU-ZE).
@@ -14,14 +22,15 @@ Project inquiries and verification correspondence: [takumoze@gmail.com](mailto:t
 
 Start with these documents:
 
-1. [Reviewer quickstart](docs/reviewer-quickstart.md) — reproduce the core result in about five minutes.
-2. [Evidence matrix](docs/evidence-matrix.md) — map each claim to source, checks, evidence, and limitations.
-3. [Validation status](docs/validation-status.md) — see exactly what has and has not been executed.
-4. [AI-assisted research workflow](docs/ai-assisted-research-workflow.md) — understand how Claude supports the work and where human review remains authoritative.
-5. [Architecture](docs/architecture.md) — follow trust boundaries and evidence flow across the repository.
-6. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
-7. [Rule coverage](docs/rule-coverage.md) — inspect positive controls and false-positive boundaries.
-8. [Build artifacts](docs/build-artifacts.md) — build APKs and verify deterministic checksum manifests.
+1. [Defensive use case for cyber verification](docs/cvp-defensive-use-case.md) — see why dual-use analysis is needed and how it is converted into defensive outcomes.
+2. [Reviewer quickstart](docs/reviewer-quickstart.md) — reproduce the core result in about five minutes.
+3. [Evidence matrix](docs/evidence-matrix.md) — map each claim to source, checks, evidence, and limitations.
+4. [Validation status](docs/validation-status.md) — see exactly what has and has not been executed.
+5. [AI-assisted research workflow](docs/ai-assisted-research-workflow.md) — understand how Claude supports the work and where human review remains authoritative.
+6. [Architecture](docs/architecture.md) — follow trust boundaries and evidence flow across the repository.
+7. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
+8. [Rule coverage](docs/rule-coverage.md) — inspect positive controls and false-positive boundaries.
+9. [Build artifacts](docs/build-artifacts.md) — build APKs and verify deterministic checksum manifests.
 
 The shortest verification path is:
 
@@ -38,7 +47,7 @@ Scanner tests: PASS (36/36)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (71/71)
+Documentation links: VALID (80/80)
 Result: PASS
 ```
 
