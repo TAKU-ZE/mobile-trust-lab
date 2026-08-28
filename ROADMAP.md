@@ -16,11 +16,11 @@ test, and public reproduction path are present in the repository.
 - Deterministic APK checksum and JSON artifact manifest generator with tests.
 - Public CI verification matrix and downloadable signed APK evidence.
 - Machine-readable repository evidence capture tied to an exact source commit and key file hashes.
+- First public clean-tree repository verification record.
 
 ## Current milestone: build evidence
 
 - Record build environment metadata beside CI artifacts.
-- Publish the first clean-tree machine-readable repository verification record.
 
 ## Next milestone: compiled and runtime evidence
 

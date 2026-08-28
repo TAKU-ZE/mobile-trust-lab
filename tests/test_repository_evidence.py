@@ -18,7 +18,7 @@ SPEC.loader.exec_module(MODULE)
 class RepositoryEvidenceTests(unittest.TestCase):
     def test_parse_verification_output(self) -> None:
         parsed = MODULE.parse_verification_output(
-            "Scanner tests: PASS (39/39)\nDocumentation links: VALID (86/86)\nResult: PASS\n"
+            "Scanner tests: PASS (39/39)\nDocumentation links: VALID (88/88)\nResult: PASS\n"
         )
         self.assertEqual(parsed["Scanner tests"], "PASS (39/39)")
         self.assertEqual(parsed["Result"], "PASS")

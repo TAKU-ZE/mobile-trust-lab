@@ -14,6 +14,7 @@ This page separates executed evidence from implemented but unexecuted work.
 | Hardened APK compilation and signing | Completed in an isolated Linux build environment | [`lab-app/build-apks.sh`](../lab-app/build-apks.sh) |
 | Server-authoritative reward invariants | Automated tests cover catalog authority, replay, idempotency conflict, validation, and account isolation | [`tests/test_reference_service.py`](../tests/test_reference_service.py) |
 | Public CI APK artifact | Android build, signature verification, checksum packaging, and artifact upload passed | [Workflow run #4](https://github.com/TAKU-ZE/mobile-trust-lab/actions/runs/32065517231) and artifact `mobile-trust-lab-apks-5d080164...` |
+| Machine-readable repository verification | Passed against source commit `d0fb24d88d53a0bd9d04da3dd4b6ea5514647299` with 39 tests, four reproducible reports, and 86 valid documentation links | [`evidence/repository-verification.json`](../evidence/repository-verification.json) and [`scripts/capture_repository_evidence.py`](../scripts/capture_repository_evidence.py) |
 
 ## Implemented but not yet captured as public runtime evidence
 
@@ -23,7 +24,6 @@ This page separates executed evidence from implemented but unexecuted work.
 | Frida state-transition observation | Script implemented, run record not published | Sanitized console transcript from the lab package |
 | SharedPreferences write observation | Script implemented, run record not published | Sanitized console transcript from the vulnerable package |
 | Networked Android-to-service integration | Reference service implemented; Android lab intentionally remains offline | Authenticated test integration and sanitized request/response transcript |
-| Machine-readable repository verification | Capture command implemented; public record pending | Run [`scripts/capture_repository_evidence.py`](../scripts/capture_repository_evidence.py) from a clean commit and publish the generated record |
 
 ## Coverage boundary
 

@@ -12,6 +12,7 @@ All notable changes to Mobile Trust Lab are documented here. The project follows
 - Citation metadata for independent attribution of the software and maintainer.
 - A clean-tree machine-readable repository evidence capture command with exact commit, environment class, verification output, and key file hashes.
 - Unit tests for evidence-summary parsing and SHA-256 generation.
+- The first public clean-tree repository verification record, captured against an identified source commit.
 - Reviewer-oriented architecture and testing guides.
 - Contribution requirements for security claims and reproducible evidence.
 - A public roadmap and repository code ownership declaration.

@@ -8,7 +8,7 @@ Generate or refresh the record with:
 python scripts/capture_repository_evidence.py
 ```
 
-The default output path is `evidence/repository-verification.json`. A public record is added only after the capture command runs successfully from a clean Git working tree.
+The default output path is [`evidence/repository-verification.json`](repository-verification.json). The current public record was generated successfully from the clean source commit identified inside that file.
 
 ## What the record proves
 

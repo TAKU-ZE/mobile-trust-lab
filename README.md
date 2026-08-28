@@ -53,7 +53,7 @@ Scanner tests: PASS (39/39)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (86/86)
+Documentation links: VALID (88/88)
 Result: PASS
 ```
 
@@ -68,6 +68,8 @@ To capture the same result as a machine-readable record tied to the current Git 
 ```bash
 python scripts/capture_repository_evidence.py
 ```
+
+The current [public verification record](evidence/repository-verification.json) identifies the exact source commit, environment class, command output, and SHA-256 values for key files.
 
 ## Research question
 
