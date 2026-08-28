@@ -23,6 +23,7 @@ This page separates executed evidence from implemented but unexecuted work.
 | Frida state-transition observation | Script implemented, run record not published | Sanitized console transcript from the lab package |
 | SharedPreferences write observation | Script implemented, run record not published | Sanitized console transcript from the vulnerable package |
 | Networked Android-to-service integration | Reference service implemented; Android lab intentionally remains offline | Authenticated test integration and sanitized request/response transcript |
+| Machine-readable repository verification | Capture command implemented; public record pending | Run [`scripts/capture_repository_evidence.py`](../scripts/capture_repository_evidence.py) from a clean commit and publish the generated record |
 
 ## Coverage boundary
 

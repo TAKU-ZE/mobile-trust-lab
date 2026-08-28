@@ -10,6 +10,8 @@ All notable changes to Mobile Trust Lab are documented here. The project follows
 - A reviewer-facing defensive CVP use case with explicit authorization, human approval gates, defensive outcomes, and non-goals.
 - Researcher identity and public-verification links connecting the maintainer, GitHub profile, HackerOne profile, repository, and contact address.
 - Citation metadata for independent attribution of the software and maintainer.
+- A clean-tree machine-readable repository evidence capture command with exact commit, environment class, verification output, and key file hashes.
+- Unit tests for evidence-summary parsing and SHA-256 generation.
 - Reviewer-oriented architecture and testing guides.
 - Contribution requirements for security claims and reproducible evidence.
 - A public roadmap and repository code ownership declaration.

@@ -15,10 +15,12 @@ test, and public reproduction path are present in the repository.
 - Independent positive and negative regression boundaries for all six scanner rules.
 - Deterministic APK checksum and JSON artifact manifest generator with tests.
 - Public CI verification matrix and downloadable signed APK evidence.
+- Machine-readable repository evidence capture tied to an exact source commit and key file hashes.
 
 ## Current milestone: build evidence
 
 - Record build environment metadata beside CI artifacts.
+- Publish the first clean-tree machine-readable repository verification record.
 
 ## Next milestone: compiled and runtime evidence
 

@@ -36,6 +36,7 @@ Start with these documents:
 8. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
 9. [Rule coverage](docs/rule-coverage.md) — inspect positive controls and false-positive boundaries.
 10. [Build artifacts](docs/build-artifacts.md) — build APKs and verify deterministic checksum manifests.
+11. [Public verification evidence](evidence/README.md) — inspect a machine-readable record tied to an exact source commit and file hashes.
 
 The shortest verification path is:
 
@@ -48,11 +49,11 @@ python scripts/verify.py
 Expected summary:
 
 ```text
-Scanner tests: PASS (36/36)
+Scanner tests: PASS (39/39)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (84/84)
+Documentation links: VALID (86/86)
 Result: PASS
 ```
 
@@ -61,6 +62,12 @@ the Android artifact job: [workflow run #4](https://github.com/TAKU-ZE/mobile-tr
 The run publishes both signed lab APKs with adjacent checksum manifests.
 
 No third-party Python packages, Android device, or API key are required for this verification path.
+
+To capture the same result as a machine-readable record tied to the current Git commit:
+
+```bash
+python scripts/capture_repository_evidence.py
+```
 
 ## Research question
 
