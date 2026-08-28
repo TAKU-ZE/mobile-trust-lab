@@ -15,3 +15,5 @@ Open a private security advisory in this repository with:
 - a proposed remediation, when available.
 
 Do not include secrets, production credentials, or data from third-party systems.
+
+For non-sensitive project verification correspondence, contact [takumoze@gmail.com](mailto:takumoze@gmail.com). Security-sensitive reports should continue to use a private repository advisory rather than public email or issues.

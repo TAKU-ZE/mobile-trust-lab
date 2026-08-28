@@ -14,23 +14,28 @@ Review the complete [defensive use case for cyber verification](docs/cvp-defensi
 
 ## Maintainer and contact
 
-This repository is owned and maintained by [TAKU-ZE](https://github.com/TAKU-ZE).
+This repository is owned and maintained by **CHEN ZE** (`TAKU-ZE`), an independent mobile security researcher based in Chiba, Japan.
 
-Project inquiries and verification correspondence: [takumoze@gmail.com](mailto:takumoze@gmail.com)
+- GitHub: [TAKU-ZE](https://github.com/TAKU-ZE)
+- HackerOne: [takumoze](https://hackerone.com/takumoze)
+- Project inquiries and verification correspondence: [takumoze@gmail.com](mailto:takumoze@gmail.com)
+
+See [researcher identity and public verification](docs/researcher-verification.md) for the evidence links and claim boundaries used to connect these profiles.
 
 ## For reviewers
 
 Start with these documents:
 
 1. [Defensive use case for cyber verification](docs/cvp-defensive-use-case.md) — see why dual-use analysis is needed and how it is converted into defensive outcomes.
-2. [Reviewer quickstart](docs/reviewer-quickstart.md) — reproduce the core result in about five minutes.
-3. [Evidence matrix](docs/evidence-matrix.md) — map each claim to source, checks, evidence, and limitations.
-4. [Validation status](docs/validation-status.md) — see exactly what has and has not been executed.
-5. [AI-assisted research workflow](docs/ai-assisted-research-workflow.md) — understand how Claude supports the work and where human review remains authoritative.
-6. [Architecture](docs/architecture.md) — follow trust boundaries and evidence flow across the repository.
-7. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
-8. [Rule coverage](docs/rule-coverage.md) — inspect positive controls and false-positive boundaries.
-9. [Build artifacts](docs/build-artifacts.md) — build APKs and verify deterministic checksum manifests.
+2. [Researcher identity and public verification](docs/researcher-verification.md) — connect the maintainer, public profiles, repository, and contact address without overstating security outcomes.
+3. [Reviewer quickstart](docs/reviewer-quickstart.md) — reproduce the core result in about five minutes.
+4. [Evidence matrix](docs/evidence-matrix.md) — map each claim to source, checks, evidence, and limitations.
+5. [Validation status](docs/validation-status.md) — see exactly what has and has not been executed.
+6. [AI-assisted research workflow](docs/ai-assisted-research-workflow.md) — understand how Claude supports the work and where human review remains authoritative.
+7. [Architecture](docs/architecture.md) — follow trust boundaries and evidence flow across the repository.
+8. [Testing guide](docs/testing-guide.md) — run the verification layers independently.
+9. [Rule coverage](docs/rule-coverage.md) — inspect positive controls and false-positive boundaries.
+10. [Build artifacts](docs/build-artifacts.md) — build APKs and verify deterministic checksum manifests.
 
 The shortest verification path is:
 
@@ -47,7 +52,7 @@ Scanner tests: PASS (36/36)
 Vulnerable findings: 6
 Hardened findings: 0
 Sample reports: REPRODUCIBLE (4/4)
-Documentation links: VALID (80/80)
+Documentation links: VALID (84/84)
 Result: PASS
 ```
 

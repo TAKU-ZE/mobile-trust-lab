@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or its research methodology, please cite it using this metadata."
+title: "Mobile Trust Lab"
+type: software
+authors:
+  - family-names: "Chen"
+    given-names: "Ze"
+    alias: "TAKU-ZE"
+    email: "takumoze@gmail.com"
+repository-code: "https://github.com/TAKU-ZE/mobile-trust-lab"
+url: "https://github.com/TAKU-ZE/mobile-trust-lab"
+license: MIT
+keywords:
+  - Android security
+  - mobile application security
+  - client trust boundaries
+  - defensive security research
+  - reproducible research
