@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
 
       - name: Install pinned Android platform and build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
