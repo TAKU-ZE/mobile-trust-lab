@@ -55,7 +55,7 @@ jobs:
           cat dist/build-manifest.json
 
       - name: Upload reviewer artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mobile-trust-lab-apks-${{ github.sha }}
           path: dist/
